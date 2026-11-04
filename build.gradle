@@ -1,6 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
+    id 'org.jetbrains.kotlin.jvm'
 }
 
 version = project.mod_version
@@ -19,6 +20,8 @@ loom {
             sourceSet sourceSets.client
         }
     }
+
+    accessWidenerPath = file("src/main/resources/pvpBridge.accesswidener")
 }
 
 fabricApi {
@@ -33,6 +36,10 @@ repositories {
     // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
+
+    maven {url = "https://maven.supersanta.me/snapshots"}
+    maven { url = "https://api.modrinth.com/maven" }
+    mavenCentral()
 }
 
 dependencies {
@@ -41,6 +48,11 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    implementation 'me.senseiwells:puppet-players:2.1.0+26.3'
+
+    implementation 'maven.modrinth:carpet:26.3'
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }
 
 processResources {
@@ -101,4 +113,7 @@ publishing {
         // The repositories here will be used for publishing your artifact, not for
         // retrieving dependencies.
     }
+}
+kotlin {
+    jvmToolchain(27)
 }

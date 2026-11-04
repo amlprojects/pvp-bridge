@@ -4,6 +4,7 @@
   "package": "aml.pvpBridge.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "FakePlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

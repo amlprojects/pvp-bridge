@@ -27,6 +27,8 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
-  }
+    "minecraft": "${minecraft_version}",
+    "carpet": ">=26.3"
+  },
+  "accessWidener": "pvpBridge.accesswidener"
 }

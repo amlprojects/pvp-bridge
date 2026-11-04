@@ -1,3 +1,5 @@
+old
+old/**
 .gradle
 **/build/
 !**/src/**/build/
